@@ -42,7 +42,7 @@ export const chapters: Chapter[] = [
   {
     id: 'tesla',
     title: 'Finding the year Tesla’s share turned',
-    kind: 'Bayesian changepoint analysis, fall 2026',
+    kind: 'Bayesian changepoint analysis, team of three, fall 2026',
     lead: 'About 300,000 Washington EV registrations point to 2021 as the most likely turning point, with over 99% probability that the decline is real.',
     points: [
       'Estimated a decline of about 11% a year.',
@@ -56,7 +56,7 @@ export const chapters: Chapter[] = [
   {
     id: 'air',
     title: 'When colder air means dirtier air',
-    kind: 'Regression analysis, fall 2026',
+    kind: 'Regression analysis, team of three, fall 2026',
     lead: 'Temperature alone explained 2% of the variation in fine-particle pollution. Adding season, site and their interactions raised that to 26%, and showed the temperature effect belongs to winter.',
     points: [
       'Modeled 2,742 daily EPA readings from nine monitors.',
@@ -69,7 +69,7 @@ export const chapters: Chapter[] = [
   {
     id: 'students',
     title: 'Spotting struggling students early',
-    kind: 'Predictive modeling, spring 2026',
+    kind: 'Predictive modeling, team of two, spring 2026',
     lead: 'Missing a student who needs help costs more than checking on one who doesn’t, so I tuned for recall. The model catches 96.88% of at-risk students.',
     points: [
       'Trained a random forest with 91.2% overall accuracy.',
