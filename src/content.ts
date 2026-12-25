@@ -126,7 +126,7 @@ export const background = [
     note: 'Probability, regression, statistical computing, computational physics and observational astronomy.',
   },
   {
-    when: '2026',
+    when: 'Oct - Nov 2026',
     what: 'Semiconductor Advanced Packaging Fast Track',
     where: 'University of Arizona and Intel',
     note: 'Evaluated co-packaged optics manufacturing with a team, and wrote our manufacturing roadmap and process recommendations.',
