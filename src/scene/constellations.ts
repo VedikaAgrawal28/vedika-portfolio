@@ -129,6 +129,43 @@ function students() {
   return make(stars, lines)
 }
 
+function diamond() {
+  // A baseball field seen from above: four bases, the mound, foul lines and the outfield fence.
+  const home: RGB = [0, -1.9, 0]
+  const at = (r: number, deg: number): RGB => [home[0] + r * Math.cos(deg / 57.2958), home[1] + r * Math.sin(deg / 57.2958), 0]
+  const stars: Star[] = [
+    { p: home, s: 2.4, c: P.champagne },
+    { p: at(1.7, 45), s: 1.9, c: P.ivory },
+    { p: at(1.7 * Math.SQRT2, 90), s: 1.9, c: P.ivory },
+    { p: at(1.7, 135), s: 1.9, c: P.ivory },
+    { p: at(1.15, 90), s: 1.3, c: P.rose },
+  ]
+  const lines: Link[] = [[0, 1], [1, 2], [2, 3], [3, 0]]
+  const fence = stars.length
+  for (let i = 0; i < 13; i++) {
+    stars.push({ p: at(3.9, 45 + i * 7.5), s: 1.1, c: P.sage })
+    if (i) lines.push([fence + i - 1, fence + i])
+  }
+  lines.push([1, fence], [3, fence + 12])
+  while (stars.length < 130) stars.push({ p: at(3.8 * Math.sqrt(rand()), 45 + rand() * 90), s: 0.4, c: P.sage })
+  return make(stars, lines)
+}
+
+function chain() {
+  // Each column is a choice of next words. One path through them is the generated sentence.
+  const picks = [1, 2, 0, 1, 3, 2, 1]
+  const stars: Star[] = []
+  const lines: Link[] = []
+  picks.forEach((pick, col) => {
+    for (let r = 0; r < 4; r++)
+      stars.push({ p: [(col - 3) * 0.82 + gauss() * 0.06, (1.5 - r) * 0.95 + gauss() * 0.13, gauss() * 0.2], s: r === pick ? 2.1 : 0.8, c: r === pick ? P.champagne : P.lavender })
+    if (!col) return
+    const from = (col - 1) * 4 + picks[col - 1]
+    for (let r = 0; r < 4; r++) lines.push([from, col * 4 + r])
+  })
+  return make(stars, lines)
+}
+
 function hello() {
   const strokes: Record<string, [number, number][][]> = {
     h: [[[0, 2], [0, 1], [0, 0]], [[0, 0.95], [0.4, 1.15], [0.75, 0.85], [0.75, 0]]],
@@ -173,9 +210,11 @@ export const makeStops = (): Stop[] => [
   { ...monitors(), sky: '#1a2130', glow: '#2c384b', side: -1 }, // air quality
   { ...students(), sky: '#201d2f', glow: '#363149', side: 1 }, // students
   { ...make([], []), sky: '#141a27', glow: '#242c3f', side: 0 }, // exoplanets
+  { ...diamond(), sky: '#1a2529', glow: '#2c3e3f', side: 1 }, // baseball
+  { ...chain(), sky: '#1f1d30', glow: '#35324c', side: -1 }, // text generator
+  { ...make([], []), sky: '#19242a', glow: '#2a3a3e', side: 0 }, // skills
+  { ...make([], []), sky: '#231d28', glow: '#392e3b', side: 0 }, // education
   { ...make([], []), sky: '#211d2b', glow: '#352f42', side: 0 }, // Galton board
   { ...open(), sky: '#171f2a', glow: '#27353f', side: 0, whole: true }, // drawing
-  { ...make([], []), sky: '#19242a', glow: '#2a3a3e', side: 0 }, // skills
-  { ...make([], []), sky: '#231d28', glow: '#392e3b', side: 0 }, // background
   { ...hello(), sky: '#1e1c2c', glow: '#383047', side: 0, y: 0.75 }, // contact
 ]

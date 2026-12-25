@@ -6,7 +6,7 @@ React, TypeScript, Vite, Three.js and Matter.js.
     npm run dev      # local site
     npm run build    # production build in dist/
 
-- `src/content.ts`: all project text, skills, training, email and links
+- `src/content.ts`: all project text, skills, education, email and links
 - `src/scene/constellations.ts`: star shapes and each section's background colors
 - `src/scene/palette.ts`: star colors
 - `src/scene/sky.ts`: scrolling, cursor gravity and drawing
