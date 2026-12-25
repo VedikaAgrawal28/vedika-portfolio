@@ -35,7 +35,7 @@ export const chapters: Chapter[] = [
       'Cut cost and latency with cacheable prompts',
       'Built a compliance guardrail, React dashboard and FastAPI backend',
     ],
-    tools: 'Gemini, Python, FastAPI, React, Salesforce',
+    tools: 'Gemini API, Python, FastAPI, React, Salesforce',
   },
   {
     id: 'tesla',
@@ -76,13 +76,13 @@ export const chapters: Chapter[] = [
   {
     id: 'exoplanets',
     title: 'NASA Exoplanet Analysis',
-    kind: 'Statistical analysis, spring 2026',
+    kind: 'Statistical analysis, team of two, spring 2026',
     lead: 'Built an end-to-end analysis pipeline over 5,700+ NASA exoplanet records.',
     points: [
       'Fitted relationships with regression and maximum likelihood estimation',
       'Documented data quality problems and the biases in how planets get found',
     ],
-    tools: 'Python, Pandas, NumPy, SciPy',
+    tools: 'R, tidyverse, Python',
     note: 'Drag the planet to see how its star dims.',
   },
   {
