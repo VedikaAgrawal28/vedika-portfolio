@@ -1,10 +1,40 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import DriftName from './components/DriftName'
 import Galton from './components/Galton'
 import SkillPile from './components/SkillPile'
 import Transit from './components/Transit'
-import { background, chapters, person } from './content'
+import { background, chapters, person, type Chapter } from './content'
 import type { Drawing, Sky } from './scene/sky'
+
+const [job, ...projects] = chapters
+
+function Entry({ c, side, children }: { c: Chapter; side: 'left' | 'right'; children: ReactNode }) {
+  return (
+    <article id={c.id} className={`chapter ${side} ${c.id === 'exoplanets' ? 'with-transit' : ''}`} data-stop>
+      <div className="pin">
+        <div className="text" data-fade>
+          {children}
+          <h3>{c.title}</h3>
+          <p className="kind">{c.kind}</p>
+          <p className="lead">{c.lead}</p>
+          <ul>
+            {c.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <p className="kind">Built with {c.tools}</p>
+          {c.link && (
+            <a className="button" href={c.link}>
+              See the project
+            </a>
+          )}
+          {c.note && <p className="note">{c.note}</p>}
+        </div>
+        {c.id === 'exoplanets' && <Transit />}
+      </div>
+    </article>
+  )
+}
 
 // The order of [data-stop] sections must match makeStops() in scene/constellations.ts.
 export default function App() {
@@ -27,18 +57,21 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#work">
-        Skip to work
+      <a className="skip" href="#experience">
+        Skip to experience
       </a>
       <div className="backdrop" />
       <div ref={host} className="sky" aria-hidden="true" />
       <header className="nav">
         <a href="#top">Vedika Agrawal</a>
         <nav aria-label="Main">
-          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
           <a href="#play">Play</a>
-          <a href="#background">Background</a>
           <a href="#contact">Contact</a>
+          {person.resume && <a href={person.resume}>Resume</a>}
         </nav>
       </header>
 
@@ -49,37 +82,75 @@ export default function App() {
               <DriftName />
               <p className="lead">{person.intro}</p>
               <p>{person.status}</p>
+              <div className="buttons">
+                <a className="button solid" href="#projects">
+                  View projects
+                </a>
+                <a className="button" href={`mailto:${person.email}`}>
+                  Email me
+                </a>
+                <a className="button" href={person.linkedin}>
+                  LinkedIn
+                </a>
+                <a className="button" href={person.github}>
+                  GitHub
+                </a>
+              </div>
               <p className="note">That’s Orion. Move your cursor or finger past it to bend the space around the stars.</p>
             </div>
           </div>
         </section>
 
-        <div id="work">
-          {chapters.map((c, i) => (
-            <article key={c.id} id={c.id} className={`chapter ${i % 2 ? 'left' : 'right'} ${c.id === 'exoplanets' ? 'with-transit' : ''}`} data-stop>
-              <div className="pin">
-                <div className="text" data-fade>
-                  <h2>{c.title}</h2>
-                  <p className="kind">{c.kind}</p>
-                  <p className="lead">{c.lead}</p>
-                  <ul>
-                    {c.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                  <p className="kind">Built with {c.tools}</p>
-                  {c.link && (
-                    <a className="button" href={c.link}>
-                      See the project
-                    </a>
-                  )}
-                  <p className="note">{c.stars}</p>
+        <section id="experience" aria-labelledby="experience-title">
+          <Entry c={job} side="right">
+            <h2 id="experience-title" className="section">
+              Experience
+            </h2>
+          </Entry>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-title">
+          {projects.map((c, i) => {
+            const count = (
+              <>
+                Projects <span>{`${i + 1} of ${projects.length}`}</span>
+              </>
+            )
+            return (
+              <Entry key={c.id} c={c} side={i % 2 ? 'right' : 'left'}>
+                {i ? (
+                  <p className="section">{count}</p>
+                ) : (
+                  <h2 id="projects-title" className="section">
+                    {count}
+                  </h2>
+                )}
+              </Entry>
+            )
+          })}
+        </section>
+
+        <section id="skills" className="panel" data-stop>
+          <SkillPile />
+        </section>
+
+        <section id="education" className="panel background" data-stop>
+          <div data-fade>
+            <h2>Education and awards</h2>
+            <dl>
+              {background.map((b) => (
+                <div key={b.what}>
+                  <dt>{b.when}</dt>
+                  <dd>
+                    <h3>{b.what}</h3>
+                    <p className="kind">{b.where}</p>
+                    <p>{b.note}</p>
+                  </dd>
                 </div>
-                {c.id === 'exoplanets' && <Transit />}
-              </div>
-            </article>
-          ))}
-        </div>
+              ))}
+            </dl>
+          </div>
+        </section>
 
         <section id="play" className="panel" data-stop>
           <Galton />
@@ -111,32 +182,11 @@ export default function App() {
           </div>
         </section>
 
-        <section id="skills" className="panel" data-stop>
-          <SkillPile />
-        </section>
-
-        <section id="background" className="panel background" data-stop>
-          <div data-fade>
-            <h2>Where I’ve trained</h2>
-            <dl>
-              {background.map((b) => (
-                <div key={b.what}>
-                  <dt>{b.when}</dt>
-                  <dd>
-                    <h3>{b.what}</h3>
-                    <p className="kind">{b.where}</p>
-                    <p>{b.note}</p>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
         <section id="contact" data-stop>
           <div className="contact-copy" data-fade>
             <h2 className="sr-only">Say hello</h2>
-            <p className="lead">I’m looking for a team building AI or software that has to be right.</p>
+            <p className="lead">Curious, careful and ready to contribute. Let’s connect.</p>
+            <p>I’m open to part-time roles until May 2027, and full-time roles from May 2027.</p>
             <div className="buttons">
               <a className="button solid" href={`mailto:${person.email}`}>
                 Email me
