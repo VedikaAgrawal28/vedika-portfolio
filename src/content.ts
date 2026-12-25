@@ -31,7 +31,8 @@ export const chapters: Chapter[] = [
     kind: 'Summer 2026',
     lead: 'Built an LLM classifier that sorts multilingual customer calls into six classes, reducing the need for manual transcript review.',
     points: [
-      'Turned errors from 1,500+ audited transcripts into rules and few-shot examples',
+      'Transcribed call audio, mostly in Hindi, before classifying it',
+      'Turned errors from 1,500+ audited transcripts into rules and few-shot examples', 
       'Cut cost and latency with cacheable prompts',
       'Built a compliance guardrail, React dashboard and FastAPI backend',
     ],
