@@ -58,7 +58,7 @@ h2, .text h3 { font-size: clamp(2.1rem, 3.8vw, 3.6rem); line-height: 1.08; font-
 .note { color: #c3bfc4; }
 
 /* pinned sections */
-.chapter { height: 150svh; } /* the part over 100 is how long each project stays pinned */
+.chapter { height: 130svh; } /* the part over 100 is how long each project stays pinned */
 #draw { height: 200svh; }
 .hero { height: 170svh; }
 .pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding: 64px var(--gutter) 28px; }
