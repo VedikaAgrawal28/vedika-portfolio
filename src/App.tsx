@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import DriftName from './components/DriftName'
 import Galton from './components/Galton'
+import Nav from './components/Nav'
 import SkillPile from './components/SkillPile'
 import Transit from './components/Transit'
 import { background, chapters, person, type Chapter } from './content'
@@ -62,18 +63,7 @@ export default function App() {
       </a>
       <div className="backdrop" />
       <div ref={host} className="sky" aria-hidden="true" />
-      <header className="nav">
-        <a href="#top">Vedika Agrawal</a>
-        <nav aria-label="Main">
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#play">Play</a>
-          <a href="#contact">Contact</a>
-          {person.resume && <a href={person.resume}>Resume</a>}
-        </nav>
-      </header>
+      <Nav />
 
       <main>
         <section id="top" className="chapter hero left" data-stop>
